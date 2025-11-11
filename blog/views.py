@@ -1,0 +1,37 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Post, Comment  # Import our database models
+
+# HOME PAGE: Show all posts
+def home(request):
+    posts = Post.objects.all().order_by('-created_at')  # Get all posts, newest first
+    return render(request, 'blog/home.html', {'posts': posts})
+    # render = combine template + data and return HTML
+
+# POST DETAIL PAGE: Show one post + comments + form
+def post_detail(request, id):
+    post = get_object_or_404(Post, id=id)  # Get post or show 404 if not found
+    comments = post.comment_set.all().order_by('-created_at')  # All comments for this post
+
+    # If user submitted a comment
+    if request.method == 'POST':
+        author = request.POST['author']   # Get name from form
+        text = request.POST['text']       # Get comment from form
+        Comment.objects.create(post=post, author=author, text=text)  # Save to DB
+        return redirect('post_detail', id=id)  # Go back to same page
+
+    # Show the page (GET request)
+    return render(request, 'blog/detail.html', {
+        'post': post,
+        'comments': comments
+    })
+
+# NEW POST PAGE: Form to create a post
+def new_post(request):
+    if request.method == 'POST':  # User clicked "Save"
+        title = request.POST['title']
+        content = request.POST['content']
+        Post.objects.create(title=title, content=content)  # Save new post
+        return redirect('home')  # Go back to home page
+
+    # Just show the empty form (GET request)
+    return render(request, 'blog/new.html')

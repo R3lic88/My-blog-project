@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}  <!-- Use the base layout -->
+{% block content %}
+<h1>All Posts</h1>
+{% for p in posts %}  <!-- Loop through each post -->
+    <h2><a href="{% url 'post_detail' p.id %}">{{ p.title }}</a></h2>
+    <p>{{ p.content|truncatewords:20 }}</p>  <!-- Show first 20 words -->
+    <small>{{ p.created_at|date:"d M Y" }}</small>
+    <hr>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}
