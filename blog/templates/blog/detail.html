@@ -13,7 +13,7 @@
 
 <h3>Add Comment</h3>
 <form method="post">  <!-- Sends data to same URL -->
-    {% csrf_token %}
+    {% csrf_token %}  <!-- Security: prevents hacking -->
     <p><input type="text" name="author" placeholder="Your name" required></p>
     <p><textarea name="text" placeholder="Your comment" required></textarea></p>
     <button type="submit">Send</button>

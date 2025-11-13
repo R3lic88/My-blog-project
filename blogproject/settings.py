@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'blog', # <--my added app 
+    'blog', # <--my added app Django now knows it exists
 ]
 
 MIDDLEWARE = [
