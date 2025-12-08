@@ -3,15 +3,32 @@ from django.shortcuts import render, get_object_or_404, redirect
 # get_object_or_404 → find post or show 404
 # redirect → go to another page
 from .models import Post, Comment  # Import our database models
+"""
+Blog views - improved post display.
 
+Features added:
+- Show full date + time on posts
+- Longer preview (50 words) on home page
+- Condensed message (short preview) for better readability
+"""
 # HOME PAGE: Show all posts
 def home(request):
+    """
+    Display all blog posts (newest first)
+    
+    Shows title, condensed 50-word preview, and full date + time.
+    """
     posts = Post.objects.all().order_by('-created_at')  # Get all posts, newest first
     return render(request, 'blog/home.html', {'posts': posts})
     # render = combine template + data and return HTML
 
 # POST DETAIL PAGE: Show one post + comments + form
 def post_detail(request, id):
+    """
+    Show a single post with full content and comments.
+    
+    Also display full date + time (e.g., 28 nov 2025 14:30).
+    """
     post = get_object_or_404(Post, id=id)  # Get post or show 404 if not found
     comments = post.comment_set.all().order_by('-created_at')  # All comments for this post
 
