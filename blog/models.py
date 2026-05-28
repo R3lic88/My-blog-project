@@ -1,19 +1,21 @@
-from django.db import models # Import Django database tools
+from django.db import models 
 
-# This is a blog post
+
 class Post(models.Model):
-    title = models.CharField(max_length=200) # Title of the post
-    content = models.TextField()             # Full blog content
-    created_at = models.DateTimeField(auto_now_add=True) # Auto-set when saved
+    """A single blog post"""
+    title = models.CharField(max_length=200) 
+    content = models.TextField()            
+    created_at = models.DateTimeField(auto_now_add=True) 
 
     def __str__(self):
-        return self.title # Show title in admin instead of 'post object'
+        return self.title 
     
- # This is a comment on a post   
+   
 class Comment(models.Model):
-    post = models.ForeignKey(Post, on_delete=models.CASCADE) # This comment belongs to ONE post
-    author = models.CharField(max_length=100)  # Name of person commenting
-    text = models.TextField()  # Comment text
+    """A comment attached to a blog post"""
+    post = models.ForeignKey(Post, on_delete=models.CASCADE) 
+    author = models.CharField(max_length=100)  
+    text = models.TextField()  
     created_at = models.DateTimeField(auto_now_add=True)
 
-    # on_delete=models.CASCADE means: if post is deleted, delete its comments too
+    
